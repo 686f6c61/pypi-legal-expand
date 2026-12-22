@@ -22,16 +22,16 @@ from .engine import (
     obtener_estadisticas,
 )
 from .matcher import SiglasMatcher, get_matcher
-from .normalizer import normalize, escape_regex, is_in_special_context
+from .normalizer import escape_regex, is_in_special_context, normalize
 
 __all__ = [
-    'expandir_siglas',
-    'buscar_sigla',
-    'listar_siglas',
-    'obtener_estadisticas',
     'SiglasMatcher',
-    'get_matcher',
-    'normalize',
+    'buscar_sigla',
     'escape_regex',
+    'expandir_siglas',
+    'get_matcher',
     'is_in_special_context',
+    'listar_siglas',
+    'normalize',
+    'obtener_estadisticas',
 ]

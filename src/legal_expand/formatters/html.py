@@ -97,7 +97,7 @@ class HtmlFormatter(Formatter):
                 .replace('"', '&quot;')
                 .replace("'", '&#039;'))
 
-    def format(self, original_text: str, matches: list['MatchInfo']) -> str:
+    def format(self, original_text: str, matches: list[MatchInfo]) -> str:
         """
         Formatea el texto con HTML semántico.
 

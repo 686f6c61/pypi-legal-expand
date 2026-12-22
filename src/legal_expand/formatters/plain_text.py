@@ -69,7 +69,7 @@ class PlainTextFormatter(Formatter):
         los índices de posición al insertar texto.
     """
 
-    def format(self, original_text: str, matches: list['MatchInfo']) -> str:
+    def format(self, original_text: str, matches: list[MatchInfo]) -> str:
         """
         Formatea el texto insertando expansiones entre paréntesis.
 

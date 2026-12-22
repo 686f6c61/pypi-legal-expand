@@ -53,9 +53,9 @@ from ..types import (
     DiagnosticOutput,
     DictionaryInfo,
     DictionaryStats,
+    ExpansionOptions,
     ExtractedAcronym,
     ExtractionOutput,
-    ExpansionOptions,
     GlossaryEntry,
     MatchRunResult,
     OmittedAcronym,
@@ -63,9 +63,8 @@ from ..types import (
     Stats,
     StructuredOutput,
 )
-from .normalizer import normalize
 from .matcher import SiglasMatcher, get_matcher
-
+from .normalizer import normalize
 
 _ACRONYM_CANDIDATE_RE = re.compile(
     r'(?<![a-zA-ZáéíóúñÑüÜ0-9])'

@@ -53,8 +53,8 @@ class Formatter(ABC):
     def format(
         self,
         original_text: str,
-        matches: list['MatchInfo']
-    ) -> Union[str, 'StructuredOutput']:
+        matches: list[MatchInfo]
+    ) -> Union[str, StructuredOutput]:
         """
         Transforma el texto original con los matches encontrados.
 
@@ -66,4 +66,3 @@ class Formatter(ABC):
             Texto formateado (string) o StructuredOutput dependiendo
             del tipo de formatter
         """
-        pass
