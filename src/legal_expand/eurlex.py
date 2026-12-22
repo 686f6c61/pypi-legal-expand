@@ -27,7 +27,6 @@ from typing import Optional
 
 from .types import BOENorm
 
-
 _EURLEX_URL = 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:{celex}'
 
 

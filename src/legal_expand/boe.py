@@ -36,7 +36,6 @@ from .types import (
     Position,
 )
 
-
 BOE_BASE_URL = 'https://www.boe.es'
 EURLEX_BASE_URL = 'https://eur-lex.europa.eu'
 BOE_CONSOLIDATED_API = '/datosabiertos/api/legislacion-consolidada'
@@ -373,7 +372,8 @@ class BOEClient:
                     timeout=self.options.timeout_seconds,
                 ) as response:
                     return response.read().decode('utf-8', errors='replace')
-            except Exception as exc:  # pragma: no cover - depends on network
+            # Translate network-layer failures into the public BOENetworkError contract.
+            except Exception as exc:  # noqa: BLE001  # pragma: no cover - depends on network
                 last_exc = exc
                 if attempt + 1 < attempts:
                     time.sleep(self.options.retry_backoff_seconds * (2 ** attempt))
@@ -1506,8 +1506,10 @@ def boe_report_to_html(output: BOEEnrichmentOutput) -> str:
         lines.extend([
             f'<h2>{html.escape(title)}</h2>',
             '<table>',
-            '<thead><tr><th>Texto</th><th>Estado</th><th>Norma</th>'
-            '<th>Unidad</th><th>URL</th><th>Explicación</th><th>Acción</th></tr></thead>',
+            (
+                '<thead><tr><th>Texto</th><th>Estado</th><th>Norma</th>'
+                '<th>Unidad</th><th>URL</th><th>Explicación</th><th>Acción</th></tr></thead>'
+            ),
             '<tbody>',
         ])
         for item in items:

@@ -86,8 +86,8 @@ class StructuredFormatter(Formatter):
     def format_with_stats(
         self,
         original_text: str,
-        matches: list['MatchInfo'],
-        stats: 'MatchRunStats'
+        matches: list[MatchInfo],
+        stats: MatchRunStats
     ) -> StructuredOutput:
         """
         Formatea usando estadísticas explícitas del matcher.
@@ -102,7 +102,7 @@ class StructuredFormatter(Formatter):
         """
         return self._build_output(original_text, matches, stats)
 
-    def format(self, original_text: str, matches: list['MatchInfo']) -> StructuredOutput:
+    def format(self, original_text: str, matches: list[MatchInfo]) -> StructuredOutput:
         """
         Formatea el texto y genera metadata estructurada.
 
@@ -118,8 +118,8 @@ class StructuredFormatter(Formatter):
     def _build_output(
         self,
         original_text: str,
-        matches: list['MatchInfo'],
-        stats: 'MatchRunStats | None' = None
+        matches: list[MatchInfo],
+        stats: MatchRunStats | None = None
     ) -> StructuredOutput:
         """Construye el StructuredOutput compartido por ambas rutas."""
         # PASO 1: Generar texto expandido reutilizando PlainTextFormatter

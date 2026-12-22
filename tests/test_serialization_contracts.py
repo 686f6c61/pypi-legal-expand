@@ -25,3 +25,13 @@ def test_to_plain_handles_dicts_sets_tuples_and_enums():
         'states': ['active'],
         '7': ['x', {'start': 2, 'end': 3}],
     }
+
+
+def test_public_optional_annotations_can_be_resolved_at_runtime():
+    """Python 3.9 must evaluate public annotations, not just import them."""
+    from typing import Optional, get_type_hints
+
+    from legal_expand import BOENorm, BOEReference, ExpansionOptions
+
+    assert get_type_hints(ExpansionOptions)['force_expansion'] == Optional[bool]
+    assert get_type_hints(BOEReference)['norm'] == Optional[BOENorm]

@@ -11,7 +11,6 @@ from typing import Optional
 from .core.engine import expandir_siglas
 from .types import BatchResult, ExpansionOptions, StructuredOutput
 
-
 SUPPORTED_EXTENSIONS = {'.txt', '.md', '.markdown', '.html', '.htm'}
 
 
@@ -143,7 +142,8 @@ def procesar_directorio(
                 output_path=str(target),
                 processed=True
             ))
-        except Exception as exc:  # pragma: no cover - defensive batch reporting
+        # Each file failure is a result; continue processing the batch.
+        except Exception as exc:  # noqa: BLE001  # pragma: no cover - defensive batch reporting
             results.append(BatchResult(
                 input_path=str(source),
                 output_path=str(target),

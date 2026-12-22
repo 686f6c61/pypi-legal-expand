@@ -35,6 +35,8 @@ Los usuarios pueden registrar formatters personalizados:
 
 from __future__ import annotations
 
+from typing import ClassVar
+
 from .base import Formatter
 from .html import HtmlFormatter
 from .plain_text import PlainTextFormatter
@@ -43,8 +45,8 @@ from .structured import StructuredFormatter
 __all__ = [
     'Formatter',
     'FormatterFactory',
-    'PlainTextFormatter',
     'HtmlFormatter',
+    'PlainTextFormatter',
     'StructuredFormatter',
 ]
 
@@ -74,7 +76,7 @@ class FormatterFactory:
         >>> FormatterFactory.register_formatter('markdown', MarkdownFormatter())
     """
 
-    _formatters: dict[str, Formatter] = {}
+    _formatters: ClassVar[dict[str, Formatter]] = {}
     _initialized: bool = False
 
     @classmethod

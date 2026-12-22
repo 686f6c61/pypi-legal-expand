@@ -42,7 +42,6 @@ from typing import Optional
 
 from .types import ExpansionOptions, GlobalConfig, InternalOptions
 
-
 # ============================================================================
 # CONFIGURACIÓN INTERNA (valores completos, sin None)
 # ============================================================================
@@ -83,7 +82,8 @@ class GlobalConfigManager:
     _instance: Optional[GlobalConfigManager] = None
     _lock: threading.Lock = threading.Lock()
 
-    def __new__(cls) -> GlobalConfigManager:
+    # Shared singleton may return a previously cached base instance, not Self.
+    def __new__(cls) -> GlobalConfigManager:  # noqa: PYI034
         """Implementación thread-safe del Singleton."""
         if cls._instance is None:
             with cls._lock:

@@ -22,14 +22,13 @@ from .boe import (
 from .core.engine import (
     auditar_texto,
     benchmark_texto,
-    exportar_glosario,
     expandir_siglas,
     expandir_siglas_detallado,
+    exportar_glosario,
     obtener_info_diccionario,
 )
 from .documents import expandir_documento, procesar_archivo, procesar_directorio
 from .types import AuditReport, BOEOptions, ExpansionOptions, StructuredOutput
-
 
 COMMANDS = {'expand', 'audit', 'glossary', 'batch', 'info', 'benchmark', 'boe'}
 STDIN_INPUT_HELP = 'Archivo de entrada o - para stdin'
@@ -335,7 +334,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         runner = COMMAND_RUNNERS.get(args.command)
         if runner is not None:
             return runner(args)
-    except Exception as exc:
+    # CLI boundary: report failures to stderr with exit status 1.
+    except Exception as exc:  # noqa: BLE001
         sys.stderr.write(f"legal-expand: error: {exc}\n")
         return 1
 

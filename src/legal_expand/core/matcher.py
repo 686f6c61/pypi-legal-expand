@@ -47,7 +47,7 @@ import threading
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import ClassVar, Optional
 
 from ..types import (
     AcronymSearchResult,
@@ -68,7 +68,6 @@ from .normalizer import (
     is_part_of_larger_word,
     normalize,
 )
-
 
 # Siglas del diccionario que coinciden con palabras funcionales españolas muy
 # frecuentes (artículo, pronombres, verbo). Se omiten en la expansión salvo que
@@ -363,10 +362,11 @@ class SiglasMatcher:
     """
 
     _instance: Optional[SiglasMatcher] = None
-    _custom_instances: dict[tuple[str, ...], SiglasMatcher] = {}
+    _custom_instances: ClassVar[dict[tuple[str, ...], SiglasMatcher]] = {}
     _lock: threading.Lock = threading.Lock()
 
-    def __new__(cls, custom_dictionaries: Optional[list[str]] = None) -> SiglasMatcher:
+    # Shared cache may return a previously cached base instance, not Self.
+    def __new__(cls, custom_dictionaries: Optional[list[str]] = None) -> SiglasMatcher:  # noqa: PYI034
         """
         Implementación thread-safe del Singleton.
 
@@ -493,7 +493,8 @@ class SiglasMatcher:
 
         raw_entries = payload.get('entries', payload) if isinstance(payload, dict) else payload
         if not isinstance(raw_entries, list):
-            raise ValueError(f"Custom JSON dictionary must contain a list of entries: {path}")
+            # Malformed external dictionary content is a ValueError (public contract).
+            raise ValueError(f"Custom JSON dictionary must contain a list of entries: {path}")  # noqa: TRY004
 
         return [
             self._custom_entry_from_mapping(item, path, index)
@@ -530,7 +531,7 @@ class SiglasMatcher:
         index: int
     ) -> DictionaryEntry:
         if not isinstance(item, dict):
-            raise ValueError(f"Custom dictionary entry #{index} is not an object: {path}")
+            raise ValueError(f"Custom dictionary entry #{index} is not an object: {path}")  # noqa: TRY004
 
         original = (
             item.get('original')

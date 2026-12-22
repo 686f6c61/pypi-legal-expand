@@ -90,3 +90,14 @@ exclude_lines = [
     "if TYPE_CHECKING:",
     "if __name__ == .__main__.:"
 ]
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+# Keep historical pycodestyle/Pyflakes checks as well as current Ruff defaults.
+extend-select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.pyupgrade]
+# Public type annotations must remain evaluable with typing.get_type_hints on 3.9.
+keep-runtime-typing = true

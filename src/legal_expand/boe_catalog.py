@@ -28,7 +28,6 @@ from typing import Any, Optional
 
 from .types import BOENorm
 
-
 _LOGGER = logging.getLogger(__name__)
 
 _INDEX_PATH = Path(__file__).parent / 'data' / 'boe_index.json'

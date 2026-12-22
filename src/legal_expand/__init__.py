@@ -52,27 +52,9 @@ __version__ = "1.6.0"
 __author__ = "686f6c61"
 
 # ============================================================================
-# FUNCIONES PRINCIPALES
+# REFERENCIAS BOE
 # ============================================================================
 
-from .core.engine import (
-    auditar_texto,
-    benchmark_texto,
-    buscar_sigla,
-    exportar_glosario,
-    extraer_siglas,
-    expandir_siglas,
-    expandir_siglas_detallado,
-    generar_glosario,
-    listar_siglas,
-    obtener_info_diccionario,
-    obtener_estadisticas,
-)
-from .documents import (
-    expandir_documento,
-    procesar_archivo,
-    procesar_directorio,
-)
 from .boe import (
     BOEClient,
     boe_overrides_template,
@@ -88,7 +70,6 @@ from .boe import (
 # ============================================================================
 # CONFIGURACIÓN GLOBAL
 # ============================================================================
-
 from .config import (
     configurar_globalmente,
     obtener_configuracion_global,
@@ -96,15 +77,35 @@ from .config import (
 )
 
 # ============================================================================
+# FUNCIONES PRINCIPALES Y DOCUMENTOS
+# ============================================================================
+from .core.engine import (
+    auditar_texto,
+    benchmark_texto,
+    buscar_sigla,
+    expandir_siglas,
+    expandir_siglas_detallado,
+    exportar_glosario,
+    extraer_siglas,
+    generar_glosario,
+    listar_siglas,
+    obtener_estadisticas,
+    obtener_info_diccionario,
+)
+from .documents import (
+    expandir_documento,
+    procesar_archivo,
+    procesar_directorio,
+)
+
+# ============================================================================
 # FORMATTERS (EXTENSIBILIDAD)
 # ============================================================================
-
 from .formatters import Formatter, FormatterFactory
 
 # ============================================================================
 # TIPOS
 # ============================================================================
-
 from .types import (
     AcronymSearchResult,
     AuditReport,
@@ -123,15 +124,15 @@ from .types import (
     BOEReviewSection,
     BOEReviewSummary,
     BOEUnitBlock,
+    DiagnosticOutput,
     DictionaryInfo,
     DictionaryStats,
-    DiagnosticOutput,
-    ExtractedAcronym,
-    ExtractionOutput,
     ExpandedAcronym,
     ExpansionOptions,
-    GlossaryEntry,
+    ExtractedAcronym,
+    ExtractionOutput,
     GlobalConfig,
+    GlossaryEntry,
     OmittedAcronym,
     OmittedAcronymReason,
     Position,
@@ -143,7 +144,7 @@ from .types import (
 # EXPORTS PÚBLICOS
 # ============================================================================
 
-__all__ = [
+__all__ = [  # noqa: RUF022 -- preserve documented API groups
     # Versión
     "__version__",
     "__author__",
